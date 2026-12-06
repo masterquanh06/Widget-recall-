@@ -1,0 +1,126 @@
+{
+  "jp": [
+    {
+      "word": "流暢な (形)",
+      "reading": "ryūchō na",
+      "meaning": "Lưu loát",
+      "note": "Diễn đạt ý tưởng rõ ràng và chính xác."
+    },
+    {
+      "word": "把握する (動)",
+      "reading": "haaku suru",
+      "meaning": "Nắm bắt",
+      "note": "Hiểu rõ toàn bộ tình hình hoặc cốt lõi vấn đề."
+    },
+    {
+      "word": "明確な (形)",
+      "reading": "meikaku na",
+      "meaning": "Rõ ràng",
+      "note": "Xác định rành mạch, không còn mơ hồ."
+    },
+    {
+      "word": "工夫する (動)",
+      "reading": "kufū suru",
+      "meaning": "Cải tiến",
+      "note": "Tìm cách làm hay hơn, sáng tạo và hiệu quả."
+    },
+    {
+      "word": "余裕 (名)",
+      "reading": "yoyū",
+      "meaning": "Dư dả",
+      "note": "Còn thừa thời gian, tiền bạc hoặc sự bình tĩnh."
+    },
+    {
+      "word": "謙虚な (形)",
+      "reading": "kenkyo na",
+      "meaning": "Khiêm tốn",
+      "note": "Không tự cao, luôn giữ thái độ học hỏi."
+    },
+    {
+      "word": "維持する (動)",
+      "reading": "iji suru",
+      "meaning": "Duy trì",
+      "note": "Giữ nguyên trạng thái ổn định lâu dài."
+    },
+    {
+      "word": "傾向 (名)",
+      "reading": "keikō",
+      "meaning": "Xu hướng",
+      "note": "Chiều hướng nghiêng về một phía nhất định."
+    },
+    {
+      "word": "納得する (動)",
+      "reading": "nattoku suru",
+      "meaning": "Hiểu và chấp nhận",
+      "note": "Hiểu rõ lý do và hoàn toàn đồng tình."
+    },
+    {
+      "word": "慎重な (形)",
+      "reading": "shinchō na",
+      "meaning": "Thận trọng",
+      "note": "Suy xét kỹ lưỡng trước khi hành động."
+    }
+  ],
+  "en": [
+    {
+      "word": "mitigate (v)",
+      "reading": "/ˈmɪt.ɪ.ɡeɪt/",
+      "meaning": "Giảm thiểu",
+      "note": "Giảm mức độ rủi ro hoặc hậu quả tiêu cực."
+    },
+    {
+      "word": "stringent (adj)",
+      "reading": "/ˈstrɪn.dʒənt/",
+      "meaning": "Nghiêm ngặt",
+      "note": "Tiêu chuẩn hoặc quy định rất chặt chẽ."
+    },
+    {
+      "word": "discrepancy (n)",
+      "reading": "/dɪˈskrep.ən.si/",
+      "meaning": "Sự chênh lệch",
+      "note": "Khác biệt bất thường giữa hai số liệu."
+    },
+    {
+      "word": "stipulate (v)",
+      "reading": "/ˈstɪp.jə.leɪt/",
+      "meaning": "Quy định rõ",
+      "note": "Nêu điều kiện bắt buộc trong hợp đồng."
+    },
+    {
+      "word": "streamline (v)",
+      "reading": "/ˈstriːm.laɪn/",
+      "meaning": "Tinh gọn",
+      "note": "Đơn giản hóa quy trình để tăng hiệu suất."
+    },
+    {
+      "word": "expedite (v)",
+      "reading": "/ˈek.spə.daɪt/",
+      "meaning": "Đẩy nhanh",
+      "note": "Thúc đẩy đơn hàng hoặc thủ tục hoàn tất sớm."
+    },
+    {
+      "word": "contingent (adj)",
+      "reading": "/kənˈtɪn.dʒənt/",
+      "meaning": "Tùy thuộc vào",
+      "note": "Chỉ xảy ra khi đáp ứng điều kiện kèm theo."
+    },
+    {
+      "word": "corroborate (v)",
+      "reading": "/kəˈrɒb.ə.reɪt/",
+      "meaning": "Xác thực thêm",
+      "note": "Củng cố báo cáo bằng chứng cứ độc lập."
+    },
+    {
+      "word": "remuneration (n)",
+      "reading": "/rɪˌmjuː.nəˈreɪ.ʃən/",
+      "meaning": "Thù lao",
+      "note": "Tiền lương và phúc lợi trả cho công việc."
+    },
+    {
+      "word": "unprecedented (adj)",
+      "reading": "/ʌnˈpres.ɪ.den.tɪd/",
+      "meaning": "Chưa từng có",
+      "note": "Mức tăng trưởng hay sự cố chưa từng xảy ra."
+    }
+  ]
+}
