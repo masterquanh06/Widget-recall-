@@ -82,6 +82,13 @@ function formatWidgetLines(entry) {
   };
 }
 
+function splitWordTag(word) {
+  const clean = String(word).trim();
+  const match = clean.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  if (!match || !match[1].trim()) return { term: clean, tag: "" };
+  return { term: match[1].trim(), tag: match[2].trim() };
+}
+
 function nextResetDate(now = new Date(), resetHour = 5) {
   const addDay = now.getHours() >= resetHour ? 1 : 0;
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDay, resetHour, 0, 0, 0);
@@ -115,77 +122,134 @@ async function loadVocab() {
   return { jp: [FALLBACK_DATA.jp], en: [FALLBACK_DATA.en] };
 }
 
-function addVocabColumn(parent, badge, accentHex, entry) {
-  const col = parent.addStack();
-  col.layoutVertically();
-  const accent = new Color(accentHex);
+function dyn(lightHex, darkHex) {
+  return Color.dynamic(new Color(lightHex), new Color(darkHex));
+}
+
+function createTheme() {
+  return {
+    bg: dyn("#ECEFF4", "#0B0E14"),
+    card: dyn("#FFFFFF", "#141923"),
+    border: dyn("#D8DEE9", "#232B3A"),
+    term: dyn("#0F172A", "#F8FAFC"),
+    reading: dyn("#475569", "#94A3B8"),
+    note: dyn("#334155", "#CBD5E1"),
+    tag: dyn("#64748B", "#94A3B8"),
+    jp: {
+      bar: dyn("#D97706", "#F6C85F"),
+      text: dyn("#B45309", "#F6C85F"),
+      pillBg: dyn("#FEF3C7", "#2C2415"),
+      pillText: dyn("#92400E", "#F6C85F"),
+    },
+    en: {
+      bar: dyn("#0284C7", "#5EC8F2"),
+      text: dyn("#0369A1", "#5EC8F2"),
+      pillBg: dyn("#E0F2FE", "#122634"),
+      pillText: dyn("#0369A1", "#5EC8F2"),
+    },
+  };
+}
+
+function addVocabCard(parent, theme, accent, badge, entry) {
   const lines = formatWidgetLines(entry);
+  const { term, tag } = splitWordTag(lines.word);
 
-  const badgeRow = col.addStack();
-  badgeRow.layoutHorizontally();
-  const badgeEl = badgeRow.addText(badge);
-  badgeEl.font = Font.boldSystemFont(9.5);
-  badgeEl.textColor = accent;
+  const card = parent.addStack();
+  card.layoutVertically();
+  card.backgroundColor = theme.card;
+  card.borderColor = theme.border;
+  card.borderWidth = 1;
+  card.cornerRadius = 16;
+  card.setPadding(11, 12, 11, 12);
+
+  const headerRow = card.addStack();
+  headerRow.layoutHorizontally();
+  headerRow.centerAlignContent();
+
+  const pill = headerRow.addStack();
+  pill.layoutHorizontally();
+  pill.centerAlignContent();
+  pill.backgroundColor = accent.pillBg;
+  pill.cornerRadius = 5;
+  pill.setPadding(3, 6, 3, 6);
+
+  const dot = pill.addStack();
+  dot.size = new Size(4, 4);
+  dot.cornerRadius = 2;
+  dot.backgroundColor = accent.bar;
+  pill.addSpacer(4);
+
+  const badgeEl = pill.addText(badge);
+  badgeEl.font = Font.boldSystemFont(8.5);
+  badgeEl.textColor = accent.pillText;
   badgeEl.lineLimit = 1;
-  badgeRow.addSpacer();
 
-  col.addSpacer(5);
-  const wordEl = col.addText(lines.word);
-  wordEl.font = Font.boldSystemFont(15);
-  wordEl.textColor = Color.white();
-  wordEl.lineLimit = 1;
-  wordEl.minimumScaleFactor = 0.72;
+  // Expanding spacer forces both Bento cards to split Medium width 50/50 on every iPhone.
+  headerRow.addSpacer();
 
-  col.addSpacer(2);
-  const readingEl = col.addText(lines.reading);
-  readingEl.font = Font.systemFont(10);
-  readingEl.textColor = new Color("#9CA3AF");
+  if (tag) {
+    const tagEl = headerRow.addText(tag);
+    tagEl.font = Font.semiboldSystemFont(9);
+    tagEl.textColor = theme.tag;
+    tagEl.lineLimit = 1;
+  }
+
+  card.addSpacer();
+
+  const termEl = card.addText(term);
+  termEl.font = Font.boldSystemFont(20);
+  termEl.textColor = theme.term;
+  termEl.lineLimit = 1;
+  termEl.minimumScaleFactor = 0.62;
+
+  card.addSpacer(2);
+
+  const readingEl = card.addText(lines.reading);
+  readingEl.font = Font.systemFont(10.5);
+  readingEl.textColor = theme.reading;
   readingEl.lineLimit = 1;
-  readingEl.minimumScaleFactor = 0.75;
+  readingEl.minimumScaleFactor = 0.72;
 
-  col.addSpacer(6);
-  const meaningEl = col.addText(lines.meaning);
+  card.addSpacer();
+
+  const meaningRow = card.addStack();
+  meaningRow.layoutHorizontally();
+  meaningRow.centerAlignContent();
+
+  const bar = meaningRow.addStack();
+  bar.size = new Size(3, 12);
+  bar.cornerRadius = 1.5;
+  bar.backgroundColor = accent.bar;
+  meaningRow.addSpacer(6);
+
+  const meaningEl = meaningRow.addText(lines.meaning);
   meaningEl.font = Font.semiboldSystemFont(12);
-  meaningEl.textColor = accent;
+  meaningEl.textColor = accent.text;
   meaningEl.lineLimit = 1;
-  meaningEl.minimumScaleFactor = 0.78;
+  meaningEl.minimumScaleFactor = 0.72;
 
-  col.addSpacer(4);
-  const noteEl = col.addText(lines.note);
+  card.addSpacer(3);
+
+  const noteEl = card.addText(lines.note);
   noteEl.font = Font.systemFont(10);
-  noteEl.textColor = new Color("#D1D5DB");
+  noteEl.textColor = theme.note;
   noteEl.lineLimit = 2;
   noteEl.minimumScaleFactor = 0.85;
-
-  col.addSpacer();
 }
 
 function buildMediumWidget(pair, now) {
+  const theme = createTheme();
   const widget = new ListWidget();
-  const bg = new LinearGradient();
-  bg.colors = [new Color("#0D1117"), new Color("#161E2E")];
-  bg.locations = [0, 1];
-  bg.startPoint = new Point(0, 0);
-  bg.endPoint = new Point(1, 1);
-  widget.backgroundGradient = bg;
-  widget.setPadding(14, 16, 14, 16);
+  widget.backgroundColor = theme.bg;
+  widget.setPadding(10, 10, 10, 10);
   widget.refreshAfterDate = nextResetDate(now);
 
   const row = widget.addStack();
   row.layoutHorizontally();
-  row.topAlignContent();
 
-  addVocabColumn(row, "JP · N2", "#F5C451", pair.jp);
-
-  row.addSpacer(12);
-  const divider = row.addStack();
-  divider.layoutVertically();
-  divider.size = new Size(1, 0);
-  divider.backgroundColor = new Color("#FFFFFF", 0.12);
-  divider.addSpacer();
-  row.addSpacer(12);
-
-  addVocabColumn(row, "EN · 900+", "#5BC0EB", pair.en);
+  addVocabCard(row, theme, theme.jp, "JP · N2", pair.jp);
+  row.addSpacer(8);
+  addVocabCard(row, theme, theme.en, "EN · 900+", pair.en);
   return widget;
 }
 
@@ -228,13 +292,14 @@ function buildLockScreenWidget(pair, now, rawParam) {
 
   for (const [index, entry] of [pair.jp, pair.en].entries()) {
     const lines = formatWidgetLines(entry);
+    const { term } = splitWordTag(lines.word);
     if (index === 1) widget.addSpacer(2);
 
-    const headEl = widget.addText(`${lines.word} · ${lines.meaning}`);
+    const headEl = widget.addText(`${term} · ${lines.meaning}`);
     headEl.font = Font.boldSystemFont(10.5);
     headEl.textColor = Color.white();
     headEl.lineLimit = 1;
-    headEl.minimumScaleFactor = 0.65;
+    headEl.minimumScaleFactor = 0.7;
 
     const readEl = widget.addText(lines.reading);
     readEl.font = Font.systemFont(8.5);
@@ -279,6 +344,7 @@ if (typeof module !== "undefined" && module.exports) {
     validateVocabData,
     pickDailyPair,
     formatWidgetLines,
+    splitWordTag,
     nextResetDate,
   };
 }

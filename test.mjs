@@ -7,6 +7,7 @@ import {
   validateVocabData,
   pickDailyPair,
   formatWidgetLines,
+  splitWordTag,
   nextResetDate,
 } from "./widget.js";
 
@@ -129,6 +130,13 @@ test("formatWidgetLines preserves short entries and truncates overly long fields
   assert.ok(long.note.endsWith("…"));
   assert.ok(Array.from(long.meaning).length <= 24);
   assert.ok(Array.from(long.note).length <= 55);
+});
+
+test("splitWordTag separates trailing part-of-speech tag from headword", () => {
+  assert.deepEqual(splitWordTag("余裕 (名)"), { term: "余裕", tag: "名" });
+  assert.deepEqual(splitWordTag("streamline (v)"), { term: "streamline", tag: "v" });
+  assert.deepEqual(splitWordTag("unprecedented (adj)"), { term: "unprecedented", tag: "adj" });
+  assert.deepEqual(splitWordTag("plainword"), { term: "plainword", tag: "" });
 });
 
 test("nextResetDate points to next local 05:00", () => {
